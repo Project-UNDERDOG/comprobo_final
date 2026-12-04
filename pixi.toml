@@ -14,8 +14,7 @@ ros-clean = "rm -r build install log"
 zed = "ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zedm"
 rviz = "ros2 launch zed_display_rviz2 display_zed_cam.launch.py camera_model:=zedm start_zed_node:=false"
 rqt = "ros2 run rqt_gui rqt_gui"
-test = "python3 -m pytest -v src/underdog_behaviors"
-test-and-plot = "python3 -m pytest -v src/underdog_behaviors --plots"
+test = "python3 -m pytest -v src/underdog_behaviors --plots"
 
 [activation]
 scripts = ["install/setup.bash"]
