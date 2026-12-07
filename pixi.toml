@@ -8,13 +8,16 @@ version = "0.1.0"
 [tasks]
 build = {cmd="""colcon build --symlink-install --packages-skip zed_debug \
 --packages-up-to zed_display_rviz2 rviz_plugin_zed_od underdog_behaviors \
+neato_node2 neato2_gazebo neato2_interfaces fix_scan \
 --cmake-args -DCMAKE_BUILD_TYPE=Release \
 """}
 ros-clean = "rm -r build install log"
 zed = "ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zedm"
 rviz = "ros2 launch zed_display_rviz2 display_zed_cam.launch.py camera_model:=zedm start_zed_node:=false"
+rviz-nav = "ros2 run rviz2 rviz2 -d src/underdog_behaviors/rviz/nav.rviz"
 rqt = "ros2 run rqt_gui rqt_gui"
 test = "python3 -m pytest -v src/underdog_behaviors --plots"
+gazebo-empty = "ros2 launch neato2_gazebo empty_world.py"
 
 [activation]
 scripts = ["install/setup.bash"]
