@@ -6,7 +6,7 @@ initial pose to the goal pose while avoiding obstacles.
 This demo is using a Neato simulated by Gazebo. Theoretically, the navigation system should be able to run on any robot that reasonably accurately follows
 /cmd_vel, with some retuning of gains.
 
-This demo is included as [`src/underdog_behaviors/bags/pathfinding_demo` on that submodule's `navigation` branch.](https://github.com/Project-UNDERDOG/underdog_behaviors/tree/navigation/bags/pathfinding_demo). 
+This demo is included as [`src/underdog_behaviors/bags/pathfinding_demo` on that submodule's `navigation` branch](https://github.com/Project-UNDERDOG/underdog_behaviors/tree/navigation/bags/pathfinding_demo). 
 
 Here is a recording of the demo:
 
