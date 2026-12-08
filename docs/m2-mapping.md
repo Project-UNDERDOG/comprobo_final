@@ -23,7 +23,7 @@ Since implementing the mapping algorithm we have been able to resolve a few issu
 ### Testing
 For ease of validating the mapper node's logic we separated it into a class separate from the node. With this architecture we can easily store the state of the map in a regular, non-ROS, script. This way we can test the logic in an isolated, easily configurable, environment. So far we have used this for graphical testing of the mapper's update method.
 
-![An empty occupancy field map array has been populated with two obstacles, the line of sight from the camera to each one has been marked as empty]('./assets/test_update_map.png')  
+![An empty occupancy field map array has been populated with two obstacles, the line of sight from the camera to each one has been marked as empty](./assets/test_update_map.png)  
 Figure 2: When the map is updated with two points the update method expands the map to fit the camera, at (1, 1), and both points. It then draws lines of empty cells from the camera to each point and marks the cells containing the points as obstacles.
 
 To validate that the update method, which relies on the majority of the mapper's logic, we wanted to test that it worked as expected outside of the chaos of ROS. As seen in Figure 2 the update function works as expected for the two points used to update the map.
