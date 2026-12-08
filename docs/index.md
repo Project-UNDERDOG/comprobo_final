@@ -1,4 +1,7 @@
-#Project Underdog
+---
+layout: home
+title: Project Underdog
+---
 
 ### Temporary home page for project underdog
 *Website Under Construction*

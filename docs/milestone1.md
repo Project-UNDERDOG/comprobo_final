@@ -1,4 +1,7 @@
-# Milestone 1
+---
+layout: page
+title: Milestone 1
+---
 
 For the first week of our project we focused on our computational setup and establishing that we could interface with our hardware, the ZED M camera. We additionally established our planned nodes and their interfaces. 
 
