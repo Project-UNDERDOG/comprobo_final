@@ -10,3 +10,6 @@
 [submodule "src/rosidl_generator_mypy"]
 	path = src/rosidl_generator_mypy
 	url = git@github.com:rospypi/rosidl_generator_mypy.git
+[submodule "src/neato_packages"]
+	path = src/neato_packages
+	url = https://github.com/comprobo26/neato_packages.git
