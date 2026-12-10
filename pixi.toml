@@ -16,7 +16,7 @@ ros-clean = "rm -r build install log"
 # e.g.: pixi run underdog          (runs maze_runner)
 #        pixi run underdog other_node
 underdog = { cmd = "ros2 run underdog_behaviors {{node}}", "args" = [{"arg"= "node"}] }
-zed = "ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zedm"
+zed = { cmd = "ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zedm", env = {"_NV_PRIME_RENDER_OFFLOAD" = "1", "GLX_LIBRARY_VENDOR_NAME" = "nvidia"} }
 rviz = "ros2 launch zed_display_rviz2 display_zed_cam.launch.py camera_model:=zedm start_zed_node:=false"
 rviz-nav = "ros2 run rviz2 rviz2 -d src/underdog_behaviors/rviz/nav.rviz"
 rqt = "ros2 run rqt_gui rqt_gui"
