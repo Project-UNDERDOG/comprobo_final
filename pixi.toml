@@ -7,11 +7,15 @@ version = "0.1.0"
 
 [tasks]
 build = {cmd="""colcon build --symlink-install --packages-skip zed_debug \
---packages-up-to zed_display_rviz2 rviz_plugin_zed_od underdog_behaviors \
+--packages-up-to zed_display_rviz2 rviz_plugin_zed_od underdog_behaviors underdog_interfaces \
 neato_node2 neato2_gazebo neato2_interfaces fix_scan \
 --cmake-args -DCMAKE_BUILD_TYPE=Release \
 """}
 ros-clean = "rm -r build install log"
+# Run a node from underdog_behaviors. Defaults to maze_runner, or pass a different node name as an argument.
+# e.g.: pixi run underdog          (runs maze_runner)
+#        pixi run underdog other_node
+underdog = { cmd = "ros2 run underdog_behaviors {{node}}", "args" = [{"arg"= "node"}] }
 zed = "ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zedm"
 rviz = "ros2 launch zed_display_rviz2 display_zed_cam.launch.py camera_model:=zedm start_zed_node:=false"
 rviz-nav = "ros2 run rviz2 rviz2 -d src/underdog_behaviors/rviz/nav.rviz"
@@ -53,3 +57,4 @@ ros-jazzy-zed-description = ">=0.1.5,<0.2"
 pytest-plt = ">=1.1.1, <2"
 rdp = ">=0.8, <0.9"
 toppra = ">=0.6.11, <0.7"
+pylint = ">=4.1.5,<5"

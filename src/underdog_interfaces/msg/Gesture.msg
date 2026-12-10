@@ -1,8 +1,8 @@
 std_msgs/Header header
 geometry_msgs/Point source
 geometry_msgs/Point target
-String type
+string type
 
 #Constants
-String ATTENTION
-String POINTING
+string ATTENTION = "ATTENTION"
+string POINTING = "POINTING"
