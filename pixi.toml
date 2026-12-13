@@ -22,11 +22,12 @@ rviz-nav = "ros2 run rviz2 rviz2 -d src/underdog_behaviors/rviz/nav.rviz"
 rqt = "ros2 run rqt_gui rqt_gui"
 test = "python3 -m pytest -v src/underdog_behaviors --plots"
 gazebo-empty = "ros2 launch neato2_gazebo empty_world.py"
+connect-neato = { cmd = "ros2 launch neato_node2 bringup.py host:={{ip}}", "args" = [{"arg"= "ip"}], default-environment = "bringup" }
 
 [activation]
 scripts = ["install/setup.bash"]
 
-[dependencies]
+[environments.default.dependencies]
 ros-jazzy-desktop = ">=0.11.0,<0.12"
 colcon-common-extensions = ">=0.3.0,<0.4"
 setuptools = "<=80"
@@ -52,6 +53,13 @@ ros-jazzy-nmea-msgs = ">=2.1.0,<3"
 ros-jazzy-geographic-msgs = ">=1.0.6,<2"
 ros-jazzy-zed-msgs = ">=5.3.0,<6"
 ros-jazzy-zed-description = ">=0.1.5,<0.2"
+
+# connect-neato needs its own env since ros-jazzy-gscam wants a newer gst-plugins-base than several pkgs in the default env support
+# this lets the connect-neato task run with its own versions of dependencies without affecting the rest of the workspace
+[environments.bringup.dependencies]
+ros-jazzy-ros-base = ">=0.11.0,<1"
+ros-jazzy-gscam = ">=2.0.2,<3"
+
 
 [pypi-dependencies]
 pytest-plt = ">=1.1.1, <2"
