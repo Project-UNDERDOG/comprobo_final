@@ -23,6 +23,9 @@ rqt = "ros2 run rqt_gui rqt_gui"
 test = "python3 -m pytest -v src/underdog_behaviors --plots"
 gazebo-empty = "ros2 launch neato2_gazebo empty_world.py"
 connect-neato = { cmd = "ros2 launch neato_node2 bringup.py host:={{ip}}", "args" = [{"arg"= "ip"}], default-environment = "bringup" }
+launch-test = "ros2 launch underdog_behaviors main.py map_yaml:=\"./src/underdog_behaviors/maps/test_maze.yaml\""
+stop-neato = "ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist \"{linear: {x: 0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}\""
+teleop = "ros2 run teleop_twist_keyboard teleop_twist_keyboard"
 
 [activation]
 scripts = ["install/setup.bash"]
