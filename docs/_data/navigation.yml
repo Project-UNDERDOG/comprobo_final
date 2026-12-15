@@ -9,6 +9,8 @@
       url: /system_description/gesture_recognition
     - title: Navigation
       url: /system_description/navigation
+    - title: System Evaluation
+      url: /system_description/evaluation
 - title: Milestones
   url: /milestones
   subpages:
@@ -16,8 +18,6 @@
       url: /milestones/milestone1
     - title: Milestone 2
       url: /milestones/milestone2
-- title: Evaluation
-  url: /docs/evaluation
 - title: Team
   url: /docs/team
 - title: Ethics
