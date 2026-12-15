@@ -1,0 +1,17 @@
+- title: Home
+  url: /
+- title: System Description
+  url: /system_description/
+  subpages:
+    - title: Mapping
+      url: /docs/mapping/
+    - title: Gesture Recognition
+      url: /docs/gesture_recognition/
+    - title: Navigation
+      url: /docs/navigation/
+- title: Evaluation
+  url: /docs/evaluation/
+- title: Team
+  url: /docs/team/
+- title: Ethics
+  url: /docs/ethics/

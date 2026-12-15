@@ -1,0 +1,14 @@
+<div class="trigger">
+  {% for item in site.data.navigation %}
+    <div class="nav-item">
+      <a class="page-link" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% if item.subpages %}
+        <div class="dropdown-content">
+          {% for sub in item.subpages %}
+            <a class="page-link" href="{{ sub.url | relative_url }}">{{ sub.title }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

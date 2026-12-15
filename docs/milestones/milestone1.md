@@ -15,7 +15,7 @@ For milestone 1, in addition to downloading dependencies and setting up a ROS wo
 
 One of our major goals for milestone 1 was to establish the message types we would use and all the nodes we would develop, at least for our MVP. By establishing the Nodes we would have, and which one each person would work on, along with how to communicate between them we can work asynchronously to improve our efficiency.
 
-![Diagram of nodes and topics that go between them](./assets/network_diagram.jpeg)
+![Diagram of nodes and topics that go between them](../assets/network_diagram.jpeg)
 
 For our MVP we will make 3 nodes: the mapper node, the gesture node, and the orchestrator node.
 
@@ -31,12 +31,12 @@ StereoLabs (the producer of the ZED camera), provides a ROS2 wrapper for the SDK
 
 To map the area around the robot, we decided to subscribe to the registered_point_cloud topic. This topic contains a set of points in 3D space that represent the positions of obstacles in front of the camera. This topic is in the camera's frame, so we also need to listen for tf2 transforms from the camera frame to the map frame. We have found that the point cloud looks quite noisy, which may be an issue when we project it onto our map. In the future, we will subscribe the confidence_map topic so we can discard points that may add unwanted obstacles to the map.
 
-![RViz2 window showing the point cloud output of our subscriber and transformer code](./assets/point_cloud_transformation.png)
+![RViz2 window showing the point cloud output of our subscriber and transformer code](../assets/point_cloud_transformation.png)
 
 We subscribed to the point cloud topic, transformed the points to the map frame, and published the result to be visualized in RViz 2. Note that the topic being displayed is not one the ZED SDK publishes to, the fixed frame is set to be the map frame, and that the z=0 plane aligns with the floor.
 
 Additionally, we validated the body tracking and camera pose tracking products of the Zed SDK. 
-![RViz2 window showing the raw camera feed, point cloud, detected skeleton, and tracked pose of the camera and odom frame](./assets/rviz_zed_example.png)  
+![RViz2 window showing the raw camera feed, point cloud, detected skeleton, and tracked pose of the camera and odom frame](../assets/rviz_zed_example.png)  
 *RViz2 window showing the raw camera feed, point cloud, detected skeleton, and tracked pose of the camera and odom frame*
 
 # Milestone 2

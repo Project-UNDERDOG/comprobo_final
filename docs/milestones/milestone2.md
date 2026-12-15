@@ -9,7 +9,7 @@ The mapping subsystem is functional but not fully optimized in isolation. It rec
 ### Demo
 By holding the camera at a steady height, about 30cm above the floor, and panning it around a room, the mapper node is able to create and publish a map of the room.
 
-![Screenshot of rviz displaying a map created by the mapper node with an overlay of the true room layout](./assets/dorm_map.png)  
+![Screenshot of rviz displaying a map created by the mapper node with an overlay of the true room layout](../assets/dorm_map.png)  
 Figure 1: The map of the room generally matches the shape of the room itself, there is however noise in areas that haven't been explored much or have small objects.
 
 As can be seen in Figure 1 the mapper is able to create a map of a room. It works best when it can see solid surfaces and struggles with thin objects like table legs and short objects on the floor. When there is a large object in the middle of the room, which there is in the Figure 1, there is noise behind the object on sides seen by the camera last.
@@ -28,7 +28,7 @@ Since implementing the mapping algorithm we have been able to resolve a few issu
 ### Testing
 For ease of validation of the mapper node's logic we separated it into a class outside of the node. With this architecture we can easily store the state of the map in a regular, non-ROS, script. This way we can test the logic in an isolated, easily configurable, environment. So far we have used this for graphical testing of the mapper's update method.
 
-![An empty occupancy field map array has been populated with two obstacles, the line of sight from the camera to each one has been marked as empty](./assets/test_update_map.png)  
+![An empty occupancy field map array has been populated with two obstacles, the line of sight from the camera to each one has been marked as empty](../assets/test_update_map.png)  
 Figure 2: When the map is updated with two points, the update method expands the map to fit the camera, at (1, 1), and both points. It then draws lines of empty cells from the camera to each point and marks the cells containing the points as obstacles.
 
 To validate that the update method, which relies on the majority of the mapper's logic, we wanted to test that it worked as expected outside of the chaos of ROS. As seen in Figure 2, the update function works as expected for the two points used to update the map.
@@ -45,14 +45,14 @@ The goals for milestone two with respect to gesture recognition was to be able t
 ### Demo
 In this demo recording we preform the attention gesture (both hands over the head) then point at a location several times. The red sphere shows where the program detected us pointing. 
 
-![Demo gif showing the program recognizing where we point](./assets/gesture_recognition.gif)
+![Demo gif showing the program recognizing where we point](../assets/gesture_recognition.gif)
 
 In this demo the sphere is always fairly close to where we are pointing, which we have deemed an acceptable level of accuracy for this stage
 
 ### Code
 This function contains a small state machine shown in the below diagram
 
-![Flow chart explaining the gesture recognition state machine](./assets/gesture_state_machine.png)
+![Flow chart explaining the gesture recognition state machine](../assets/gesture_state_machine.png)
 
 To determine if a gesture is being preformed we use the skeletons detected by the zed software. Specifically we subscribe to the topic `/zed/zed_node/body_trk/skeletons` which provides detected body skeletons in the Body 34 format. To learn more about the information published by the zed see [this guide](https://docs.stereolabs.com/docs/development/zed-sdk/modules/body-tracking).
 
@@ -88,7 +88,7 @@ To play back the demo yourself:
 ### Code Testing
 The trajectory planning code is tested primarily with [unit tests](https://github.com/Project-UNDERDOG/underdog_behaviors/blob/navigation/test/test_path_planning.py). These cover each substep of the path planning, as well as end-to-end tests which generate neat graphs like this:
 
-![Graph of a path planned by the navigation system, with position, acceleration, and velocity plotted over time](./assets/path_planning_test_graph.png)
+![Graph of a path planned by the navigation system, with position, acceleration, and velocity plotted over time](../assets/path_planning_test_graph.png)
 
 *Result of one of the end-to-end navigation tests. The map, planned path, and a few intermediates are in the top-right. The three plots on the left show position, velocity, and acceleration over time. The blue line on those plots is noted as "r", and is the distance of the robot along the path in meters (and its derivatives, linear velocity and acceleration). The orange line is the angular position of the robot in radians and its derivatives. The bottom-right graph plots r and theta versus path position, before retiming, which is an intermediate step in the path planning process. The reason that r and theta are used as the path coordinates is that the robot's control, and thus its velocity and acceleration limits, are in terms of linear and angular velocity in the robot frame.*
 
