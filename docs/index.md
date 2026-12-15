@@ -7,6 +7,5 @@ title: Project Underdog
 *Website Under Construction*
 
 ## Milestones
-1. [Milestone 1](./milestone1.md)
-2. [Milestone 2](./milestone2.md)
-3. Milestone 3 Coming soon (no more than a few hours before the due date :] )
+1. [Milestone 1](./milestones/milestone1)
+2. [Milestone 2](./milestones/milestone2)

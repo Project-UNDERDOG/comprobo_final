@@ -17,7 +17,7 @@
 
         <div class="trigger">
           {% for item in site.data.navigation %}
-          <div class="nav-item">
+          <div class="nav-item{% if item.subpages %} has-dropdown{% endif %}">
             <a class="page-link" href="{{ item.url | relative_url }}">{{ item.title }}</a>
             {% if item.subpages %}
             <div class="dropdown-content">

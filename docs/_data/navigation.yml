@@ -1,26 +1,24 @@
 - title: Home
   url: /
 - title: System Description
-  url: /system_description/
+  url: /system_description
   subpages:
     - title: Mapping
-      url: /docs/mapping/
+      url: /system_description/mapping
     - title: Gesture Recognition
-      url: /docs/gesture_recognition/
+      url: /system_description/gesture_recognition
     - title: Navigation
-      url: /docs/navigation/
+      url: /system_description/navigation
 - title: Milestones
-  url: /milestones/
+  url: /milestones
   subpages:
     - title: Milestone 1
-      url: /docs/milestone_1/
+      url: /milestones/milestone1
     - title: Milestone 2
-      url: /docs/milestone_2/
-    - title: Milestone 3
-      url: /docs/milestone_3/
+      url: /milestones/milestone2
 - title: Evaluation
-  url: /docs/evaluation/
+  url: /docs/evaluation
 - title: Team
-  url: /docs/team/
+  url: /docs/team
 - title: Ethics
-  url: /docs/ethics/
+  url: /docs/ethics
