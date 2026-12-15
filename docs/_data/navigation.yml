@@ -9,6 +9,15 @@
       url: /docs/gesture_recognition/
     - title: Navigation
       url: /docs/navigation/
+- title: Milestones
+  url: /milestones/
+  subpages:
+    - title: Milestone 1
+      url: /docs/milestone_1/
+    - title: Milestone 2
+      url: /docs/milestone_2/
+    - title: Milestone 3
+      url: /docs/milestone_3/
 - title: Evaluation
   url: /docs/evaluation/
 - title: Team
