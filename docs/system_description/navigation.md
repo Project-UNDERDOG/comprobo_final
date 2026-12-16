@@ -27,7 +27,6 @@ The first stage of trajectory planning is an A* search. This finds a path from t
 
 *The result of an A\* search on an example map. The red line is the path found by A\*, and the circles are the robot's radius. Note that the path follows the middle of corridors where possible.*
 
-[description of a* algorithm]
 
 
 ### Path Smoothing
@@ -52,7 +51,7 @@ At this point, we have a smooth path through the map. However, we don't have a t
 
 Instead, we use the [toppra](https://hungpham2511.github.io/toppra/index.html) library to calculate a time parameterization for the path that respects the robot's velocity and acceleration limits. This algorithm, called Time-Optimal Path Parameterization based on Reachability Analysis, starts by working backwards along a discretization of the path, calculating the interval of velocities at each point that would allow the robot to reach the end of the path without violating velocity or acceleration limits. This is called the *controllable set.* Then, TOPP-RA works forwards along the path, computing the maximum velocity at each point that is within the controllable set and reachable from the previous point. (For more detail, see [the paper](https://www.researchgate.net/publication/318671280_A_New_Approach_to_Time-Optimal_Path_Parameterization_Based_on_Reachability_Analysis).) This produces a time paramaterization of the path that is as fast as possible while respecting the robot's limits.
 
-One quirk of this approach is that, because the robot's velocity and acceleration limits are in its own frame (0.2m/s linear limit, ~2rad/s angular limit for the Neato), and the existing spline is in the x/y coordinates of the map frame, we need to convert the path into the robot's frame before handing it to TOPP-RA. This means that our trajectory is parameterized as $r(t)$ and $\theta(t)$, where $r$ is the distance along the path and $\theta$ is the angle of the robot relative to the path. At the end of all this, we end up with a trajectory that looks something like:
+One quirk of this approach is that, because the robot's velocity and acceleration limits are in its own frame (0.2m/s linear limit, ~2rad/s angular limit for the Neato), and the existing spline is in the x/y coordinates of the map frame, we need to convert the path into the robot's frame before handing it to TOPP-RA. This means that our trajectory is parameterized as $`r(t)`$ and $`\theta(t)`$, where $`r`$ is the distance along the path and $`\theta`$ is the angle of the robot relative to the path. At the end of all this, we end up with a trajectory that looks something like:
 
 ![A plot of the retimed trajectory on the map, and the position, velocity, and acceleration along the trajectory.](../assets/navigation/retimed-spline.png)
 
@@ -68,7 +67,7 @@ v = v_{r} \cos(\theta_{e}) + K_{x} x_{e} \\
 \omega = \omega_{r} + v_{r} (K_{y} y_{e} + K_{\theta} \sin(\theta_{e}))
 \end{array}$$
 
-...where $v$ and $\omega$ are the output linear and angular velocities, $v_r$ and $\omega_r$ are the reference linear and angular velocities from the trajectory, $x_e$, $y_e$, and $\theta_e$ are the robot's position error in the robot frame, and $K_x$, $K_y$, and $K_\theta$ are tunable gains. $K_x$ controls how aggressively the robot tries to close a forward/backward gap, $K_y$ controls lateral correction, and $K_\theta$ controls angular correction and is effectively a damping gain on $K_y$.
+...where $`v`$ and $`\omega`$ are the output linear and angular velocities, $`v_r`$ and $`\omega_r`$ are the reference linear and angular velocities from the trajectory, $`x_e`$, $`y_e`$, and $`\theta_e`$ are the robot's position error in the robot frame, and $`K_x`$, $`K_y`$, and $`K_\theta`$ are tunable gains. $`K_x`$ controls how aggressively the robot tries to close a forward/backward gap, $`K_y`$ controls lateral correction, and $`K_\theta`$ controls angular correction and is effectively a damping gain on $`K_y`$.
 
 ## Testing
 The trajectory planning system is tested by Pytest unit tests. Its logic is implemented independently of ROS, in the [nav_logic module](https://github.com/Project-UNDERDOG/underdog_behaviors/tree/main/underdog_behaviors/nav_logic), with tests in [test_path_planning.py](https://github.com/Project-UNDERDOG/underdog_behaviors/blob/main/test/test_path_planning.py). These tests individually verify each step of the planning process, and the end-to-end process is tested with several start and end points. Each test makes plots as part of its output, which assist with debugging and visually confirming that tests are doing what they should. Most of the plots on this page are these test outputs.

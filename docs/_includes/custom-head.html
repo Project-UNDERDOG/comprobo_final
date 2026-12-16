@@ -1,0 +1,32 @@
+<!-- KaTeX CSS -->
+<link rel="stylesheet" href="https://jsdelivr.net" crossorigin="anonymous">
+
+<!-- KaTeX JS -->
+<script defer src="https://jsdelivr.net" crossorigin="anonymous"></script>
+
+<!-- KaTeX Auto-Render Extension -->
+<script defer src="https://jsdelivr.net" crossorigin="anonymous"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // 1. Render standard delimiters ($...$, $$...$$, \(...\), \[...\])
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '$`', right: '`$', display: false}, // escaped math so markdown doesnt read _s as italics
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ],
+      throwOnError: false
+    });
+
+    // 2. Render Kramdown's forced <script type="math/tex"> tags on GitHub Pages
+    document.querySelectorAll("script[type^='math/tex']").forEach(function(el) {
+      const displayMode = el.type.indexOf("mode=display") > -1;
+      const span = document.createElement("span");
+      katex.render(el.textContent, span, { displayMode: displayMode, throwOnError: false });
+      el.parentNode.replaceChild(span, el);
+    });
+  });
+</script>
