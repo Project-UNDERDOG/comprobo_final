@@ -2,3 +2,6 @@
 layout: page
 title: System Evaluation
 ---
+
+## Evaluation of the Mapper Node
+For the purposes of the demonstration, the mapper node works as needed. If it received perfect data from the ZED SDK, it too would work perfectly. The SDK however, does not publish perfect data. We have accounted for many of the major issues this has caused. We account for noise by taking a weighted average of the latest updates to each map grid cell; we account for imperfect distance measurements by discounting any points below a set height from the floor; and we account for odometry drift in the z-axis by assuming that value is constant. We do however frequently run into issues when we let the mapper run for too long. Given enough time, the position of the camera published by the ZED SDK usually jumps around the map. When this happens the relationship between the map and the scan data changes. When it re-scans areas they are on different part of the map. It usually only diverges by the order of magnitude of a foot in translation or 15 degrees in rotation, but this greatly impacts the quality of the map, and requires a complete re-scan. If we had more time to work on the project, the next step for the mapper would be to find a way around this issue and begin looking into other rare issues with the data the mapper receives.
