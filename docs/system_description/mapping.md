@@ -37,5 +37,5 @@ As the robot explores more of its surroundings, it needs to expand its map so it
 ### Cell Marking
 When marking an unexplored cell as empty or occupied, the mapper sets its value to 0 or 100 respectively. However, when marking a cell that already has an occupancy value associated with it, the mapper finds the difference between the current value and the target value (0 or 100) and reduces that difference by a predefined fraction. This way, if there's a small amount of noise from the point cloud, and a stray point is added where it shouldn't be, the mapper is only slightly more confidant that there is obstacle there. This method essentially allows the mapper to take a weighted average of all the times that cell has been marked, where the weights get higher as the updates become more recent. This allows the mapper to account for moving obstacles; if, for example, it sees someone walk in front of the camera, it will be confidant that they are there when they are, but when they walk away and it re-scans the area they were in, and it will gradually realize that they're gone, and re-mark those cells as empty.
 
-![A map of a room created with the mapper node](TODO)  
+![A map of a room created with the mapper node](../assets/full_map.png)  
 Figure 3: When the camera is shown an entire room, it's able to mark out the walls and obstacles within it.
