@@ -9,4 +9,4 @@ This is the website for our final project in Olin College of Engineering's Compu
 
 The source code for this project is available on [GitHub](https://github.com/Project-UNDERDOG/comprobo_final). 
 
-For more technical information, read our [system description](./system_description) or our [evaluation](./system_description/evaluation) of the system's performance. [Milestones](./milestones) written over the course of the project are also available, as well as our [ethics considerations](./ethics) and [team member goals](./team).
+For more technical information, read our [system description](./system_description) or our [evaluation](./system_description/evaluation) of the system's performance. [Milestones](./milestones) written over the course of the project are also available, as well as our [ethics considerations](./ethics) and [team member goals](./team). For information on how to run our code, see the [README on GitHub](https://github.com/Project-UNDERDOG/comprobo_final/blob/main/README.md).
